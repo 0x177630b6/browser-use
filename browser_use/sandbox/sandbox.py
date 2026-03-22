@@ -363,7 +363,12 @@ async def run(browser):
 			if cloud_timeout is not None:
 				payload['cloud_timeout'] = cloud_timeout
 
-			url = server_url or 'https://sandbox.api.browser-use.com/sandbox-stream'
+			if not server_url:
+				raise ValueError(
+					'Sandbox remote execution requires an explicit server_url. '
+					'Set server_url parameter or BROWSER_USE_SANDBOX_URL env var.'
+				)
+			url = server_url
 
 			request_headers = {'X-API-Key': api_key}
 			if headers:
